@@ -23,9 +23,9 @@ conversation: say what changed and *why*, not just what.
 
 | Tool   | Minimum                | Notes                          |
 | ------ | ---------------------- | ------------------------------ |
-| JDK    | 25                     | `java -version` → 25.x         |
+| JDK    | 27                     | `java -version` → 27.x         |
 | Maven  | 3.9                    | or use the reactor directly    |
-| Node   | ≥ 22.22.3 or 24.x      | Angular 22 CLI enforces this   |
+| Node   | ≥ 22.22.3, 24.x or 26.x | Angular 22 CLI enforces this   |
 | Python | 3.11                   | recognition sidecar            |
 | Docker | 24+ with BuildKit      | only for the compose path      |
 

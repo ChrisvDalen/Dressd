@@ -1,6 +1,6 @@
 # Dressd Backend
 
-Java 26 / Spring Boot 4.1 microservices (SPEC.md section 3). A Maven multi-module
+Java 27 / Spring Boot 4.2 microservices (SPEC.md section 3). A Maven multi-module
 reactor with one deployable per bounded context plus a shared `common` module.
 
 | Module                    | Port | Responsibility                                              |

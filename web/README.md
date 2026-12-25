@@ -1,6 +1,6 @@
 # Dressd Web
 
-This project uses [Angular CLI](https://github.com/angular/angular-cli) 22.1.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) 22.3.
 
 ## Development server
 

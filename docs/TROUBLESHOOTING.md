@@ -20,6 +20,7 @@
 | Outfit card says "N items no longer in your wardrobe"         | Garments deleted after the outfit was saved | Expected ([ADR-008](ADR.md#adr-008--no-cross-service-referential-integrity))          |
 | `docker compose build` fails on the Maven cache mount         | BuildKit disabled                     | `DOCKER_BUILDKIT=1`, or upgrade Docker (BuildKit is the default in current versions)        |
 | Postgres refuses connection in compose                        | DB not healthy yet                    | Services wait on the healthcheck; retry, or `docker compose logs postgres`                 |
+| Postgres exits: "there appears to be PostgreSQL data in"      | `pgdata` volume created by Postgres 16 | Dump it with `postgres:16-alpine` and restore into 18, or `docker compose down -v` if the data is disposable |
 | `web` container is healthy but the app 502s on `/api/*`       | A backend is not up                   | `docker compose ps`; compose gates `web` on all three services being healthy                |
 | Old H2 dev data conflicts after the Flyway change             | Pre-migration `ddl-auto: update` schema | `rm -rf backend/*/data/` and restart; dev data is disposable                              |
 
