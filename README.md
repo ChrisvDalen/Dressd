@@ -9,12 +9,12 @@ that turns a phone photo of a garment into a background-removed, auto-categorise
 colour-tagged item you can swipe onto a 2D avatar to build outfits — in real time,
 without a single GPU render on the server.
 
-![Java](https://img.shields.io/badge/Java-26-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-6DB33F)
+![Java](https://img.shields.io/badge/Java-27-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F)
 ![Angular](https://img.shields.io/badge/Angular-22%20(zoneless)-DD0031)
-![Node](https://img.shields.io/badge/Node-%E2%89%A522.22.3%20%2F%2024-339933)
-![Python](https://img.shields.io/badge/Python-3.14%20(FastAPI)-3776AB)
-![Postgres](https://img.shields.io/badge/Postgres-16-4169E1)
+![Node](https://img.shields.io/badge/Node-%E2%89%A522.22.3%20%2F%2024%20%2F%2026-339933)
+![Python](https://img.shields.io/badge/Python-3.15%20(FastAPI)-3776AB)
+![Postgres](https://img.shields.io/badge/Postgres-18-4169E1)
 ![Tests](https://img.shields.io/badge/tests-88%20green-brightgreen)
 ![Rendering](https://img.shields.io/badge/rendering-client--side%20SVG-blueviolet)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -138,13 +138,13 @@ graph LR
       NginX[nginx :8080<br/>path routing · SPA fallback]
     end
     subgraph Services
-      W[wardrobe-service :8081<br/>Java 26 · Spring Boot 4.1]
-      A[avatar-service :8082<br/>Java 26 · Spring Boot 4.1]
-      O[outfit-composer-service :8083<br/>Java 26 · Spring Boot 4.1]
-      R[garment-recognition-service :8000<br/>Python 3.14 · FastAPI]
+      W[wardrobe-service :8081<br/>Java 27 · Spring Boot 4.2]
+      A[avatar-service :8082<br/>Java 27 · Spring Boot 4.2]
+      O[outfit-composer-service :8083<br/>Java 27 · Spring Boot 4.2]
+      R[garment-recognition-service :8000<br/>Python 3.15 · FastAPI]
     end
     subgraph State
-      PG[(Postgres 16<br/>schema per service)]
+      PG[(Postgres 18<br/>schema per service)]
       OBJ[[Object storage<br/>local FS / Blob / S3]]
     end
     NG --> NginX
@@ -246,17 +246,17 @@ resolve ([ADR-008](docs/ADR.md#adr-008--no-cross-service-referential-integrity))
 
 | Layer              | Choice                    | Version      | Rationale                                                    |
 | ------------------ | ------------------------- | ------------ | ------------------------------------------------------------ |
-| Backend language   | Java                      | **26**       | Current feature release; records, sealed types, pattern matching |
-| Backend framework  | Spring Boot               | **4.1.1**    | Modular MVC + Data JPA + Validation + Actuator starters      |
+| Backend language   | Java                      | **27**       | Current feature release; records, sealed types, pattern matching |
+| Backend framework  | Spring Boot               | **4.2.1**    | Modular MVC + Data JPA + Validation + Actuator starters      |
 | Migrations         | Flyway                    | —            | Schema is a reviewable artefact, not a Hibernate side effect  |
-| Build (backend)    | Maven                     | 3.9.11       | Multi-module reactor                                         |
+| Build (backend)    | Maven                     | 3.10.3       | Multi-module reactor                                         |
 | Web framework      | Angular                   | **22**       | Zoneless, standalone components, signals                     |
 | Web state          | NgRx Signal Store         | 22.0.1       | Signal-native store for the wardrobe cache                   |
 | Web tests          | Vitest                    | 4            | New `@angular/build:unit-test` runner (Karma retired)        |
 | Web language       | TypeScript                | 6            | Ships with Angular 22                                        |
-| Recognition        | Python + FastAPI          | 3.14         | Light segmentation + classification sidecar                  |
+| Recognition        | Python + FastAPI          | 3.15         | Light segmentation + classification sidecar                  |
 | Image processing   | Pillow (+ optional rembg) | —            | Offline colour-key fallback; rembg for quality               |
-| Database           | PostgreSQL / H2           | 16 / file    | Postgres in prod, H2 file in dev (zero infra)                |
+| Database           | PostgreSQL / H2           | 18 / file    | Postgres in prod, H2 file in dev (zero infra)                |
 | Object storage     | Local FS / Blob / S3      | —            | `ObjectStorage` interface, pluggable                         |
 | Observability      | Micrometer + Prometheus   | —            | Metrics, plus trace ids across the service hops              |
 | Edge               | nginx                     | 1.29         | SPA hosting + reverse proxy                                  |
@@ -266,7 +266,7 @@ resolve ([ADR-008](docs/ADR.md#adr-008--no-cross-service-referential-integrity))
 ```
 Dressd/
 ├── docs/                           # SPEC, ADRs, API, config, security, …
-├── backend/                        # Java 26 / Spring Boot 4.1 reactor
+├── backend/                        # Java 27 / Spring Boot 4.2 reactor
 │   ├── service.Dockerfile          # shared multi-stage build (ARG SERVICE)
 │   ├── common/                     # auth, error contract, pagination, CORS
 │   │                               #   (a Boot auto-configuration, not copy-paste)
